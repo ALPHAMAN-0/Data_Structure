@@ -1,5 +1,7 @@
 # 8. Crosscutting concepts
 
+This section describes the concepts that cut across the solution files. Each concept is either present in the code or marked not applicable.
+
 ## Authentication and authorisation
 
 Not applicable: there are no users, accounts or protected resources.
@@ -23,7 +25,11 @@ Not applicable: no configuration file and no environment variable is read.
 
 - Functions do not throw. They signal "no answer" with a sentinel value, such as `-1`, `0`, an empty vector or `false`.
 - Input is not validated. Most functions assume a non-empty input and valid values.
-- Some functions read the first or last element with no size check. Examples are the Kadane function in `Array/Basic Array DS/`, `maxProduct` in `Array/EASY/Maximum Product Subarray.cpp`, `leaders` in `Array/Basic Array DS/Leaders In an Array.cpp` and `closestToZero` in `Array/EASY/Two Sum Pair Closest to 0.cpp`. With an empty input they read outside the vector. See [risks](11-risks-and-technical-debt.md), item R-08.
+- Some functions read the first or last element with no size check. Examples are the Kadane function in `Array/Basic Array DS/`, `maxProduct` in `Array/EASY/Maximum Product Subarray.cpp`, `leaders` in `Array/Basic Array DS/Leaders In an Array.cpp` and `closestToZero` in `Array/EASY/Two Sum Pair Closest to 0.cpp`. With an empty input they read outside the vector. See risk R-08 in [§11](11-risks-and-technical-debt.md).
+
+## Arithmetic limits
+
+Sums and products are computed in `int` in several files. Large inputs overflow (risk R-07 in [§11](11-risks-and-technical-debt.md)).
 
 ## Logging
 
@@ -31,9 +37,9 @@ Not applicable: there is no logging. Demo output uses `std::cout`.
 
 ## Testing
 
-- One test program, `tests/solutions_tests.cpp`, covers 46 of the 67 solution files.
-- It uses a small `CHECK` macro. It counts checks and prints the passed total.
-- No test framework and no test runner is used. See [ADR-0005](../adr/0005-tests-include-solution-files.md).
+- One test program, `tests/solutions_tests.cpp`, includes 46 of the 67 solution files.
+- It uses a small `CHECK` macro. It counts checks and prints the passed total, and it prints a `FAIL` line for each failed check.
+- No test framework and no test runner is used. See [ADR-0005](../04-adr/0005-tests-include-solution-files.md).
 
 ## Code style and comments
 
@@ -47,4 +53,6 @@ Not applicable: comments and names are in English. Some file names use non-ASCII
 
 ## Reuse
 
-Each file is self-contained. Helper functions are repeated between files. For example, the union of two arrays appears in both `Array/EASY/` and `Hashing/Easy/`. See [ADR-0003](../adr/0003-one-standalone-file-per-problem.md).
+Each file is self-contained. Helper functions are repeated between files. For example, the union of two arrays appears in both `Array/EASY/` and `Hashing/Easy/`. See [ADR-0003](../04-adr/0003-one-standalone-file-per-problem.md).
+
+**Evidence:** `Array/`, `Hashing/Easy/`, `tests/solutions_tests.cpp`, `docs/04-adr/0003-one-standalone-file-per-problem.md`
